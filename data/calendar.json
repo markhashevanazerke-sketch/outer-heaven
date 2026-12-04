@@ -1,0 +1,134 @@
+{
+  "period": {
+    "start": "2026-10-13T00:00:00+05:00",
+    "end": "2026-11-12T12:00:00+05:00",
+    "timezone": "Asia/Almaty (UTC+5)"
+  },
+  "rain_days": [
+    "2026-10-18",
+    "2026-10-27",
+    "2026-11-03",
+    "2026-11-09"
+  ],
+  "hotspots": [
+    {
+      "object_id": "OBJ-0256",
+      "name": "Базар №2",
+      "type": "market",
+      "reason": "повторные свалки, 4-й раз",
+      "dump_dates": [
+        "2026-10-14",
+        "2026-10-19",
+        "2026-10-26",
+        "2026-11-02"
+      ]
+    },
+    {
+      "object_id": "OBJ-0001",
+      "name": "Арық · 7-мкр",
+      "type": "canal",
+      "reason": "перелив после дождя",
+      "trigger": "rain+3h"
+    }
+  ],
+  "major_incidents": [
+    {
+      "ts": "2026-10-14T10:15:00+05:00",
+      "object_id": "OBJ-0256",
+      "kind": "dump",
+      "severity": "warn",
+      "vehicle_type": "garbage_truck"
+    },
+    {
+      "ts": "2026-10-18T12:00:00+05:00",
+      "object_id": "OBJ-0001",
+      "kind": "overflow",
+      "severity": "warn",
+      "vehicle_type": "pump"
+    },
+    {
+      "ts": "2026-10-19T16:40:00+05:00",
+      "object_id": "OBJ-0256",
+      "kind": "dump",
+      "severity": "crit",
+      "vehicle_type": "garbage_truck"
+    },
+    {
+      "ts": "2026-10-21T18:30:00+05:00",
+      "object_id": "OBJ-0351",
+      "kind": "jam",
+      "severity": "warn",
+      "vehicle_type": "police_102"
+    },
+    {
+      "ts": "2026-10-24T14:20:00+05:00",
+      "object_id": "OBJ-0306",
+      "kind": "leak",
+      "severity": "warn",
+      "vehicle_type": "pump"
+    },
+    {
+      "ts": "2026-10-26T09:05:00+05:00",
+      "object_id": "OBJ-0256",
+      "kind": "dump",
+      "severity": "warn",
+      "vehicle_type": "garbage_truck"
+    },
+    {
+      "ts": "2026-10-27T09:00:00+05:00",
+      "object_id": "OBJ-0021",
+      "kind": "overflow",
+      "severity": "crit",
+      "vehicle_type": "pump"
+    },
+    {
+      "ts": "2026-11-02T11:50:00+05:00",
+      "object_id": "OBJ-0256",
+      "kind": "dump",
+      "severity": "crit",
+      "vehicle_type": "garbage_truck"
+    },
+    {
+      "ts": "2026-11-03T16:00:00+05:00",
+      "object_id": "OBJ-0001",
+      "kind": "overflow",
+      "severity": "warn",
+      "vehicle_type": "pump"
+    },
+    {
+      "ts": "2026-11-05T11:32:00+05:00",
+      "object_id": "OBJ-0116",
+      "kind": "fire",
+      "severity": "crit",
+      "vehicle_type": "electrician"
+    },
+    {
+      "ts": "2026-11-06T20:10:00+05:00",
+      "object_id": "OBJ-0307",
+      "kind": "leak",
+      "severity": "warn",
+      "vehicle_type": "pump"
+    },
+    {
+      "ts": "2026-11-07T12:30:00+05:00",
+      "object_id": "OBJ-0257",
+      "kind": "crowd",
+      "severity": "warn",
+      "vehicle_type": "police_102"
+    },
+    {
+      "ts": "2026-11-10T00:00:00+05:00",
+      "object_id": "OBJ-0031",
+      "kind": "overflow",
+      "severity": "warn",
+      "vehicle_type": "pump"
+    },
+    {
+      "ts": "2026-11-10T08:45:00+05:00",
+      "object_id": "OBJ-0356",
+      "kind": "jam",
+      "severity": "warn",
+      "vehicle_type": "police_102"
+    }
+  ]
+}

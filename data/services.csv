@@ -1,0 +1,9 @@
+id,name,code,norm_response_min,color
+SVC-102,102 — полиция / ЧС,102,15,#ff3b5c
+SVC-103,103 — скорая помощь,103,10,#ffb020
+SVC-112,112 — единая диспетчерская,112,5,#4df3ff
+SVC-WATER,Водоканал,WATER,40,#4df3ff
+SVC-GREEN,Жасыл қор / озеленение,GREEN,120,#00f5a0
+SVC-ENERGY,Энергетика,ENRG,30,#ffb020
+SVC-ROADS,Дорожное хозяйство,ROAD,90,#8a93a6
+SVC-CAM,Мониторинг камер,CAM,20,#4df3ff

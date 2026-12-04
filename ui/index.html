@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outer Heaven</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+
+<!-- ─────────────────────────── TOP BAR ─────────────────────────── -->
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-logo" id="brand-logo"></div>
+    <div class="brand-txt">
+      <span class="brand-name">OUTER<span class="brand-heaven">&nbsp;HEAVEN</span></span>
+      <span class="brand-sub">ОФИЦИАЛДЫ ПЛАТФОРМА · ҚЫЗЫЛОРДА · ҚАЗАҚСТАН</span>
+    </div>
+  </div>
+
+  <div class="tb-clock">
+    <div id="clock">12:00:00</div>
+    <div class="tb-sub"><span id="dateline">12.11.2026</span><span class="tb-sep"></span><span id="sys-stat" class="sys-ok">SYS · NOMINAL</span></div>
+  </div>
+
+  <div id="weather">—</div>
+
+  <div id="live-badge" class="live-on"><i></i><span id="live-txt">LIVE</span></div>
+
+  <div class="topbar-right">
+    <div class="lang-switch" aria-hidden="true">
+      <span class="lang lang-on">ҚАЗ</span><span class="lang">РУС</span><span class="lang">EN</span>
+    </div>
+    <div id="sources">
+      <span class="src">102 <b id="src-102">0</b></span>
+      <span class="src">103 <b id="src-103">0</b></span>
+      <span class="src">CAM <b id="src-cam">0</b></span>
+      <span class="src">WATER <b id="src-water">0</b></span>
+    </div>
+    <button id="btn-live" class="btn btn-ghost" hidden title="Қазіргі уақытқа оралу">⏮</button>
+  </div>
+</header>
+
+<!-- ─────────────────────────── MAIN ─────────────────────────── -->
+<main id="main">
+  <section id="map-wrap">
+    <div id="map"></div>
+    <div id="map-grid"></div>
+    <div id="map-vig"></div>
+    <div id="map-clock-overlay"></div>
+    <div id="now-panel" class="hud">
+      <div class="np-head"><span>АКТИВТІ <b id="np-open">0</b></span><span id="np-today">—</span></div>
+      <div class="np-list" id="np-list"></div>
+    </div>
+    <div id="map-legend">
+      <span><i class="lg lg-inc"></i>инцидент</span>
+      <span><i class="lg lg-veh"></i>техника</span>
+      <span><i class="lg lg-ok"></i>шешілді</span>
+    </div>
+    <div id="map-geo">
+      <div id="geo-coords">44.8470°N 65.5050°E</div>
+      <div id="geo-sector">SEKTOR C-3</div>
+      <div id="geo-zoom">Z-12</div>
+    </div>
+    <div id="map-mode">3D · OSM ҒИМАРАТТАР</div>
+    <button id="map-style-toggle" type="button" title="Карта / спутниковая съёмка">КАРТА</button>
+    <button id="map-view-toggle" type="button" title="Приблизить до уровня улицы">УЛИЦА</button>
+  </section>
+  <aside id="side">
+    <div id="feed-panel">
+      <div class="panel-head">
+        <span class="ph-title">DEJA VU</span>
+        <span class="ph-sub" id="feed-window">—</span>
+      </div>
+      <div id="agent-team"></div>
+      <div id="feed-filter" hidden>
+        <span id="feed-filter-name"></span>
+        <button id="feed-filter-x" title="Сүзгіні алып тастау">✕</button>
+      </div>
+      <div id="feed"></div>
+    </div>
+
+    <div id="story" hidden>
+      <div id="story-inner"></div>
+    </div>
+
+    <div id="kpi-panel" class="hud">
+      <div class="panel-head">
+        <span class="ph-title">KPI</span>
+        <span class="ph-sub" id="kpi-day">—</span>
+      </div>
+      <div id="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val" id="kpi-resp">—</div>
+          <div class="kpi-lab"><svg class="kpi-ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="4.4"/><path d="M6 3.6V6l1.7 1"/></svg>жауап · мин</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="kpi-tons">—</div>
+          <div class="kpi-lab"><svg class="kpi-ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 3.8h5.2v4.4H1.4zM6.6 5.4h2.2l1.8 1.8v1H6.6z"/><circle cx="3.4" cy="9.6" r="1"/><circle cx="8.2" cy="9.6" r="1"/></svg>тоннаж · т</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="kpi-done">—</div>
+          <div class="kpi-lab"><svg class="kpi-ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="4.4"/><path d="M4 6.1l1.4 1.4 2.6-2.8"/></svg>шешілді</div>
+        </div>
+        <div class="kpi kpi-acc">
+          <div class="kpi-val" id="kpi-save">—</div>
+          <div class="kpi-lab"><svg class="kpi-ico" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 2.4h5.2M3.4 4.6h5.2M3.4 6.8l2.6 3 2.6-3"/></svg>үнем · ₮</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ─────────────────────────── TIMELINE ─────────────────────────── -->
+<footer id="timeline">
+  <div class="tl-label">ҚАЛА ҚАҢЫМЫ<span id="tl-stat">—</span></div>
+  <div id="tl-wrap">
+    <div id="tl-ticks"></div>
+    <div id="tl-progress"></div>
+    <input type="range" id="tl-slider" min="0" max="10000" value="10000" step="1">
+  </div>
+  <div class="tl-dates"><span>13.10</span><span>20.10</span><span>27.10</span><span>03.11</span><span>10.11</span><span id="tl-now">12.11</span></div>
+</footer>
+
+<script src="maplibre-gl.js"></script>
+<script src="three.min.js"></script>
+<script src="app.js"></script>
+<script src="city3d.js?v=7"></script>
+<script src="map3d.js?v=7"></script>
+<script src="sirens.js?v=1"></script>
+</body>
+</html>
