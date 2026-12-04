@@ -7,3 +7,4 @@ nohup.out
 venv/
 .venv/
 node_modules/
+.well-known/
