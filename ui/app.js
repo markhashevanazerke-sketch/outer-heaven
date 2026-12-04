@@ -58,6 +58,7 @@ const ICONS = {
   cross:   '<path d="M5 2.2h2v2.8h2.8v2H7V9.8H5V7H2.2V5H5z" fill="currentColor" stroke="none"/>',
   trash:   '<path d="M3.2 3.4h5.6M5.2 3.4V2.2h1.6v1.2M4 3.4l.4 6.2h3.2l.4-6.2M5.4 5.2v2.8M6.6 5.2v2.8"/>',
   drop:    '<path d="M6 1.6c1.4 2 2.3 3.3 2.3 4.6a2.3 2.3 0 1 1-4.6 0c0-1.3.9-2.6 2.3-4.6z"/>',
+  wind:    '<path d="M1.6 4.2h5.9a1.5 1.5 0 1 0-1.5-1.5"/><path d="M1.6 6.8h8.2a1.5 1.5 0 1 1-1.5 1.5"/><path d="M1.6 9.4h4.3a1.3 1.3 0 1 1-1.3 1.3"/>',
   cam:     '<rect x="1.6" y="3.6" width="8.8" height="5.2" rx="1.2"/><circle cx="6" cy="6.2" r="1.5"/><path d="M4.4 3.6l.8-1.2h1.6l.8 1.2"/>',
   user:    '<circle cx="6" cy="3.9" r="1.9"/><path d="M2.7 10.4c.5-2.1 1.8-3.1 3.3-3.1s2.8 1 3.3 3.1"/>',
   weather: '<path d="M4.2 6.8a2 2 0 1 1 .3-4 2.6 2.6 0 0 1 5.1.7 1.7 1.7 0 0 1-.6 3.3H4.2z"/><path d="M4.6 8.4l-.5 1.6M6.6 8.4l-.5 1.6M8.6 8.4l-.5 1.6"/>',
@@ -204,13 +205,15 @@ function ingestEvent(e) {
 }
 
 async function loadAll() {
+  // DATA_V — поднимай при изменении файлов в data/, чтобы браузер не отдавал кэш
+  const DV = "v=10";
   const [objs, cams, vehs, wthr, cal, evText] = await Promise.all([
-    fetch("../data/objects.csv").then(r => r.text()),
-    fetch("../data/cameras.csv").then(r => r.text()),
-    fetch("../data/vehicles.csv").then(r => r.text()),
-    fetch("../data/weather.csv").then(r => r.text()),
-    fetch("../data/calendar.json").then(r => r.json()),
-    fetch("../data/events.jsonl").then(r => r.text()),
+    fetch(`../data/objects.csv?${DV}`).then(r => r.text()),
+    fetch(`../data/cameras.csv?${DV}`).then(r => r.text()),
+    fetch(`../data/vehicles.csv?${DV}`).then(r => r.text()),
+    fetch(`../data/weather.csv?${DV}`).then(r => r.text()),
+    fetch(`../data/calendar.json?${DV}`).then(r => r.json()),
+    fetch(`../data/events.jsonl?${DV}`).then(r => r.text()),
   ]);
 
   state.objects = parseCSV(objs).map(r => ({ ...r, lat: +r.lat, lng: +r.lng }));
@@ -229,6 +232,37 @@ async function loadAll() {
   state.events = events;
   state.T_START = events[0].ms;
   state.T_END = events[events.length - 1].ms;
+  state.frontier = state.T_END;
+  shiftToRealToday();
+}
+
+/* Сдвиг памяти на реальную дату: последний день данных = СЕГОДНЯ.
+   Демо всегда «живёт сегодня»: часы, таймлайн, календарь и погода
+   идут по реальным датам. Данные в файлах не трогаем — сдвиг один раз
+   при загрузке, детерминированно (целое число дней). */
+function shiftToRealToday() {
+  const realNow = new Date();
+  const realMid = Date.UTC(realNow.getFullYear(), realNow.getMonth(), realNow.getDate());
+  const endCity = new Date(state.T_END + 5 * H);
+  const endMid = Date.UTC(endCity.getUTCFullYear(), endCity.getUTCMonth(), endCity.getUTCDate());
+  const delta = Math.round((realMid - endMid) / 86400e3) * 86400e3;
+  if (!delta) return;
+  const shIso = ts => isoPlus5(Date.parse(ts) + delta);
+  const shDay = d => isoPlus5(Date.parse(d + "T00:00:00+05:00") + delta).slice(0, 10);
+  for (const e of state.events) e.ms += delta;
+  for (const w of state.weather) w.ms += delta;
+  const c = state.calendar || {};
+  if (c.major_incidents) for (const m of c.major_incidents) m.ts = shIso(m.ts);
+  if (c.rain_days) c.rain_days = c.rain_days.map(shDay);
+  if (c.hotspots) for (const h of c.hotspots) if (h.dump_dates) h.dump_dates = h.dump_dates.map(shDay);
+  if (c.period) { c.period.start = shIso(c.period.start); c.period.end = shIso(c.period.end); }
+  for (const inc of state.incidents.values()) {
+    inc.first_ms += delta;
+    if (inc.verify_ms != null) inc.verify_ms += delta;
+  }
+  for (const arr of state.vehMoves.values()) for (const m of arr) m.ms += delta;
+  state.T_START += delta;
+  state.T_END += delta;
   state.frontier = state.T_END;
 }
 
@@ -972,6 +1006,14 @@ function buildTimeline() {
   ticks.innerHTML = html;
   document.getElementById("tl-stat").textContent =
     `${Math.max(1, Math.round((state.T_END - state.T_START) / 86400e3))} күн · ${state.events.length} оқиға жадта`;
+
+  // даты снизу: динамически (после сдвига = реальные даты; клик = симуляция дня)
+  document.querySelectorAll(".tl-dates span").forEach((sp, i) => {
+    const t = i < 5 ? state.T_START + i * 7 * 86400e3 : state.T_END;
+    sp.textContent = dmy(t);
+    sp.dataset.date = isoPlus5(t).slice(0, 10);
+    sp.title = "Симулировать " + dmy(t);
+  });
 }
 
 /* ───────────────────────── master render ───────────────────────── */

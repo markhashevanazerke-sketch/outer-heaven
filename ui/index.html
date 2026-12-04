@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="maplibre-gl.css">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -28,6 +28,7 @@
   </div>
 
   <div id="weather">—</div>
+  <div id="fc-chip" hidden></div>
 
   <div id="live-badge" class="live-on"><i></i><span id="live-txt">LIVE</span></div>
 
@@ -71,6 +72,13 @@
     <button id="map-view-toggle" type="button" title="Приблизить до уровня улицы">УЛИЦА</button>
   </section>
   <aside id="side">
+    <div id="fc-panel">
+      <div class="panel-head">
+        <span class="ph-title">ПРОГНОЗ</span>
+        <span class="ph-sub" id="fc-sub">72 сағат</span>
+      </div>
+      <div id="fc-list"></div>
+    </div>
     <div id="feed-panel">
       <div class="panel-head">
         <span class="ph-title">DEJA VU</span>
@@ -82,6 +90,18 @@
         <button id="feed-filter-x" title="Сүзгіні алып тастау">✕</button>
       </div>
       <div id="feed"></div>
+    </div>
+
+    <div id="req-panel">
+      <div class="panel-head">
+        <span class="ph-title">ӨТІНІШТЕР</span>
+        <span class="ph-sub" id="req-sub">кейс 109 · санаттау</span>
+      </div>
+      <div id="req-form">
+        <input id="req-input" type="text" autocomplete="off" placeholder="азамат өтініші — каз/рус, орын = карта орталығы…">
+        <button id="req-send" type="button">ЖІБЕРУ</button>
+      </div>
+      <div id="req-card" hidden></div>
     </div>
 
     <div id="story" hidden>
@@ -117,18 +137,34 @@
 
 <!-- ─────────────────────────── TIMELINE ─────────────────────────── -->
 <footer id="timeline">
-  <div class="tl-label">ҚАЛА ҚАҢЫМЫ<span id="tl-stat">—</span></div>
+  <div class="tl-label">
+    ҚАЛА ҚАҢЫМЫ<span id="tl-stat">—</span>
+    <div id="sim-ctl">
+      <button id="sim-play" class="sim-btn" type="button" title="Симуляция: проиграть память города">▶</button>
+      <button id="sim-speed" class="sim-btn sim-speed" type="button" title="Скорость симуляции">1 сағ/сек</button>
+    </div>
+  </div>
   <div id="tl-wrap">
     <div id="tl-ticks"></div>
     <div id="tl-progress"></div>
     <input type="range" id="tl-slider" min="0" max="10000" value="10000" step="1">
   </div>
-  <div class="tl-dates"><span>13.10</span><span>20.10</span><span>27.10</span><span>03.11</span><span>10.11</span><span id="tl-now">12.11</span></div>
+  <div class="tl-dates">
+    <span role="button" tabindex="0" data-date="2026-10-13" title="Симулировать 13.10">13.10</span>
+    <span role="button" tabindex="0" data-date="2026-10-20" title="Симулировать 20.10">20.10</span>
+    <span role="button" tabindex="0" data-date="2026-10-27" title="Симулировать 27.10">27.10</span>
+    <span role="button" tabindex="0" data-date="2026-11-03" title="Симулировать 03.11">03.11</span>
+    <span role="button" tabindex="0" data-date="2026-11-10" title="Симулировать 10.11">10.11</span>
+    <span id="tl-now" role="button" tabindex="0" data-date="2026-11-12" title="Симулировать сегодня">12.11</span>
+  </div>
 </footer>
 
 <script src="maplibre-gl.js"></script>
 <script src="three.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=10"></script>
+<script src="classify.js?v=3"></script>
+<script src="sim.js"></script>
+<script src="forecast.js?v=2"></script>
 <script src="city3d.js?v=7"></script>
 <script src="map3d.js?v=7"></script>
 <script src="sirens.js?v=1"></script>
